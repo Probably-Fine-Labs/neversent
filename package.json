@@ -2,6 +2,7 @@
   "name": "neversent",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "predev": "node scripts/copy-emoji.mjs",
     "dev": "next dev",

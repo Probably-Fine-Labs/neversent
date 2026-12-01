@@ -76,6 +76,10 @@ Neversent is built with Next.js, React, TypeScript and Tailwind CSS. Each screen
 
 Posting a joke publicly? Turn on the "fake chat" stamp in the **Style** tab.
 
+## Licence
+
+Neversent's code is available under the [MIT License](LICENSE). Third-party software and artwork, including Noto Emoji, keep their own licences. The MIT License doesn't cover other companies' names, trademarks or designs.
+
 ## Credits and trademarks
 
 - **Wallpaper:** the default is an original pattern made with [Lucide](https://lucide.dev) icons (ISC licence).
