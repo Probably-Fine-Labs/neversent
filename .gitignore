@@ -63,5 +63,6 @@ CLAUDE.local.md
 .npmrc
 Thumbs.db
 
-# copied from emoji-datasource-apple by scripts/copy-emoji.mjs
+# emoji pictures: public/noto is made by scripts/copy-emoji.mjs, public/emoji is from older versions
+/public/noto/
 /public/emoji/

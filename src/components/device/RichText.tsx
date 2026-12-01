@@ -2,12 +2,15 @@
 
 import { Fragment, useState, type ReactNode } from "react";
 import { emojiSrc, splitEmoji } from "@/lib/emoji";
+import { useAppleDevice } from "@/lib/use-apple-device";
 import { useDevice } from "./context";
 
 function Emoji({ char, size }: { char: string; size: number | string }) {
   const { project } = useDevice();
+  const appleDevice = useAppleDevice();
   const [missing, setMissing] = useState(false);
-  if (project.emoji === "system" || missing) {
+  const native = project.emoji === "system" || (project.emoji === "auto" && appleDevice);
+  if (native || missing) {
     return <span style={typeof size === "number" ? { fontSize: size, lineHeight: 1.15 } : undefined}>{char}</span>;
   }
   return (

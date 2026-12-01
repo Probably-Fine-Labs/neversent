@@ -172,7 +172,7 @@ export function DeviceDemo() {
 
 const showcase: Message[] = [
   { id: "k1", type: "text", from: CONTACT_ID, text: "Exhibit A", status: "read", forwarded: true },
-  { id: "k2", type: "sticker", from: CONTACT_ID, text: "", status: "read", images: ["/emoji/1f6cb.png"], shareButton: true },
+  { id: "k2", type: "sticker", from: CONTACT_ID, text: "", status: "read", images: ["/noto/1f6cb.png"], shareButton: true },
   { id: "k3", type: "call", from: "me", text: "No answer", status: "read", callVideo: true },
   { id: "k4", type: "deleted", from: CONTACT_ID, text: "", status: "read" },
   {

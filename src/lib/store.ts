@@ -43,6 +43,8 @@ function hydrate(saved: unknown): Project | null {
   return {
     ...base,
     ...draft,
+    // Older drafts may name an emoji set we no longer include.
+    emoji: draft.emoji === "noto" || draft.emoji === "system" ? draft.emoji : "auto",
     status: { ...base.status, ...draft.status },
     chat: { ...base.chat, ...draft.chat },
     me: { ...base.me, ...draft.me },

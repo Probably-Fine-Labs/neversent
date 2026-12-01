@@ -1,26 +1,16 @@
 "use client";
 
-import { useMemo, useSyncExternalStore, type Ref } from "react";
+import { useMemo, type Ref } from "react";
 import { getPalette } from "@/lib/themes";
 import { resolveClock, resolveTimes } from "@/lib/time";
 import { DEVICE_SPEC, type Project } from "@/lib/types";
+import { useAppleDevice } from "@/lib/use-apple-device";
 import { DeviceContext } from "./context";
 import { getMetrics } from "./metrics";
 import { AndroidShell, Disclaimer, IPadShell, IPhoneShell } from "./Shells";
 import { WebShell } from "./WebShell";
 
 const SHELLS = { iphone: IPhoneShell, android: AndroidShell, ipad: IPadShell, web: WebShell };
-
-const noop = () => () => {};
-
-/** Macs and iPhones have Apple's real font; everything else falls back to Inter. */
-function useHasAppleFont() {
-  return useSyncExternalStore(
-    noop,
-    () => /Mac|iPhone|iPad/.test(navigator.platform),
-    () => false,
-  );
-}
 
 /**
  * Draws the screen at its real size in device points. Scale it from the outside
@@ -46,7 +36,7 @@ export function DeviceView({
     };
   }, [project]);
 
-  const hasAppleFont = useHasAppleFont();
+  const hasAppleFont = useAppleDevice();
   const appleDevice = project.device === "iphone" || project.device === "ipad";
   const spec = DEVICE_SPEC[project.device];
   const Shell = SHELLS[project.device];

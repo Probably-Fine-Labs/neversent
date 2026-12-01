@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Copy, Download, Ellipsis, Eraser, LoaderCircle, Moon, Pencil, Redo2, RotateCcw, Smartphone, Sun, Undo2 } from "lucide-react";
+import { Check, Copy, Download, Ellipsis, Eraser, FileText, LoaderCircle, Moon, Pencil, Redo2, RotateCcw, ShieldCheck, Smartphone, Sun, Undo2 } from "lucide-react";
 import { ScaledDevice } from "@/components/device/ScaledDevice";
 import { defaultProject } from "@/lib/defaults";
 import { downloadBlob, renderPng } from "@/lib/export";
@@ -216,9 +216,10 @@ export function Studio() {
                 const box = menuButton.current?.getBoundingClientRect();
                 if (!box || !menu.current) return;
                 menu.current.style.top = `${box.bottom + 4}px`;
+                menu.current.style.maxHeight = `calc(100dvh - ${box.bottom + 12}px - env(safe-area-inset-bottom))`;
                 menu.current.style.left = `${Math.max(8, box.right - 232)}px`;
               }}
-              className="fixed m-0 w-58 rounded-xl border border-line bg-white p-1.5 text-ink shadow-lg"
+              className="fixed m-0 w-58 overflow-y-auto rounded-xl border border-line bg-white p-1.5 text-ink shadow-lg"
             >
               <button
                 type="button"
@@ -244,6 +245,14 @@ export function Studio() {
               >
                 <RotateCcw size={16} /> Reset everything
               </button>
+              <div className="mx-3 my-1.5 border-t border-line" />
+              {/* New tabs, so nobody loses their place or their undo history. */}
+              <a href="/privacy" target="_blank" rel="noopener" className={menuItem}>
+                <ShieldCheck size={17} /> Privacy
+              </a>
+              <a href="/terms" target="_blank" rel="noopener" className={menuItem}>
+                <FileText size={17} /> Terms of use
+              </a>
             </div>
           </div>
           {tab === "messages" ? (

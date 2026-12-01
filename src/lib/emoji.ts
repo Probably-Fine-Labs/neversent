@@ -14,7 +14,7 @@ export function emojiSrc(char: string) {
     .map((c) => c.codePointAt(0)!.toString(16).padStart(4, "0"))
     .filter((c) => c !== "fe0f")
     .join("-");
-  return `/emoji/${code}.png`;
+  return `/noto/${code}.png`;
 }
 
 export type Piece = { emoji: boolean; value: string };

@@ -57,7 +57,7 @@ export const defaultProject: Project = {
   device: "iphone",
   theme: "dark",
   hour12: false,
-  emoji: "apple",
+  emoji: "auto",
   textScale: 1,
   fullLength: false,
   scroll: 0,

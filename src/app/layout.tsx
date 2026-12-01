@@ -35,6 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Smooth for links within a page, but instant when moving between pages.
+      data-scroll-behavior="smooth"
       className={`${gabarito.variable} ${inter.variable} ${roboto.variable} ${malayalam.variable}`}
     >
       <body>{children}</body>

@@ -78,7 +78,8 @@ export interface Project {
   device: Device;
   theme: Theme;
   hour12: boolean;
-  emoji: "apple" | "system";
+  /** "auto" uses the device's own emoji on Apple devices and Noto everywhere else. */
+  emoji: "auto" | "noto" | "system";
   textScale: number;
   fullLength: boolean;
   /** How far the chat is scrolled up from the newest message, in px. */

@@ -436,9 +436,12 @@ export function StylePanel({ project, edit, onError }: PanelProps) {
         <Segmented
           label="Emoji style"
           value={project.emoji}
-          options={[["apple", "iPhone style"], ["system", "This device's"]]}
+          options={[["auto", "Automatic"], ["noto", "Noto"], ["system", "This device's"]]}
           onChange={(emoji) => edit((p) => ({ ...p, emoji }))}
         />
+        <p className="text-[13px] leading-snug text-muted">
+          Automatic uses the built-in emoji on iPhone, iPad and Mac, and Noto on other devices.
+        </p>
       </Section>
 
       <Section title="Label">
