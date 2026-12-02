@@ -69,6 +69,19 @@ button {
 }
 
 @layer base {
+  /* iPhone and iPad Safari give time fields their own width and height, so they
+     overflow their column and stand taller than the fields beside them. */
+  input[type="time"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    min-width: 0;
+  }
+  input[type="time"]::-webkit-date-and-time-value {
+    min-height: 1.5em;
+    text-align: left;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;

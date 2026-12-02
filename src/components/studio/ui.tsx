@@ -7,7 +7,7 @@ import { toInput, fromInput } from "@/lib/time";
 
 // Text is 16px or larger because iOS zooms the page when a smaller field is focused.
 export const inputClass =
-  "w-full min-w-0 rounded-lg border border-line bg-white px-3 py-2 text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none";
+  "h-11 w-full min-w-0 rounded-lg border border-line bg-white px-3 py-2 text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none";
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (

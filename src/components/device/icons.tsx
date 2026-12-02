@@ -100,7 +100,8 @@ export const StickerIcon = (p: IconProps) => (
 );
 export const StickerFaceIcon = (p: IconProps) => (
   <Svg weight={2} {...p}>
-    <path d="M21.500 12V9c0-4.500-2.500-7-7-7h-5C5 2 2.500 4.500 2.500 9v6c0 4.500 2.500 7 7 7h3z" />
+    {/* The outline meets the fold at (21.5, 15), so no line sticks out past it. */}
+    <path d="M21.500 15V9c0-4.500-2.500-7-7-7h-5C5 2 2.500 4.500 2.500 9v6c0 4.500 2.500 7 7 7h3z" />
     <path d="M12.500 22v-2.500c0-3 1.500-4.500 4.500-4.500h4.500M7 13c1 2.200 3 3.200 5 2.800M8.500 8.200v.6M15.500 8.200v.6" />
   </Svg>
 );
