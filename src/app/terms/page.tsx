@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ContactEmail, LegalPage, LegalSection } from "@/components/site/LegalPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of use",
   description: "The rules for using Neversent, including what you can't make with it.",
 };

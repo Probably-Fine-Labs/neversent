@@ -13,6 +13,7 @@ export type MessageType =
   | "deleted"
   | "date"
   | "system"
+  | "encryption"
   | "unread"
   | "card";
 
@@ -144,7 +145,7 @@ export interface Project {
   messages: Message[];
 }
 
-export const CENTERED: ReadonlySet<MessageType> = new Set(["date", "system", "unread", "card"]);
+export const CENTERED: ReadonlySet<MessageType> = new Set(["date", "system", "encryption", "unread", "card"]);
 
 export const DEVICE_SPEC: Record<
   Device,

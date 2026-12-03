@@ -6,7 +6,8 @@ export function newId() {
 
 const STARTER_TEXT: Partial<Record<MessageType, string>> = {
   date: "Today",
-  system:
+  system: "You created this group",
+  encryption:
     "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.",
   unread: "3 unread messages",
   call: "No answer",

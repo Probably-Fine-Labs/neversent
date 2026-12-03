@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContactEmail, LegalPage, LegalSection } from "@/components/site/LegalPage";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy",
   description: "What Neversent keeps on your device, what our website host can see, and how to delete your draft.",
 };

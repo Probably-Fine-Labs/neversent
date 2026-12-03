@@ -61,12 +61,15 @@ export function HeroDemo() {
       {/* On narrow screens the text box moves down beside the phone it changes. */}
       <div className="contents split:flex split:flex-1 split:flex-col split:gap-y-[clamp(0.75rem,3svh,1.75rem)]">
         <div>
-          <h1 className="max-w-[11ch] text-[clamp(2.6rem,12vw,4.5rem)] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance split:text-[clamp(1.9rem,min(7vw,11.5svh),6rem)]">
+          <h1 className="max-w-[11ch] text-[clamp(2.6rem,12vw,4.5rem)] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance split:text-[clamp(1.75rem,min(7vw,10svh),6rem)] short:text-[1.6rem]">
+            <span className="mb-[clamp(0.25rem,1.4svh,0.75rem)] block text-[clamp(0.95rem,2.6svh,1.25rem)] font-bold tracking-normal short:mb-0 short:text-[13px]">
+              Fake WhatsApp chat generator
+            </span>
             Chats that never happened
           </h1>
-          <p className="mt-[clamp(0.6rem,2.5svh,1.5rem)] max-w-[50ch] text-lg leading-relaxed text-pretty lg:text-xl short:text-base short:leading-snug">
-            Make a WhatsApp-style screenshot for your next prank. Write both sides, change every detail, and download a
-            full-size PNG.
+          <p className="mt-[clamp(0.6rem,2.5svh,1.5rem)] max-w-[50ch] text-lg leading-relaxed text-pretty lg:text-xl short:text-sm short:leading-snug">
+            Make a fake WhatsApp chat to prank your friends. Write both sides, change every detail, and download a
+            realistic screenshot.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 split:order-last short:order-none">

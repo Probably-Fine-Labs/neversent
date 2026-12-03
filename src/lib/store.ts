@@ -44,6 +44,11 @@ function hydrate(saved: unknown): Project | null {
     ...base,
     ...draft,
     // Older drafts may name an emoji set we no longer include.
+    messages: draft.messages.map((m) =>
+      m.type === "system" && m.text.startsWith("Messages and calls are end-to-end encrypted")
+        ? { ...m, type: "encryption" as const }
+        : m,
+    ),
     emoji: draft.emoji === "noto" || draft.emoji === "system" ? draft.emoji : "auto",
     status: { ...base.status, ...draft.status },
     chat: { ...base.chat, ...draft.chat },

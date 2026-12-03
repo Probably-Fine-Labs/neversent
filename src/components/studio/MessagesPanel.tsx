@@ -11,6 +11,7 @@ import {
   Copy,
   ImageIcon,
   Info,
+  Lock,
   Mic,
   Phone,
   Plus,
@@ -46,6 +47,7 @@ const TYPE_LABEL: Record<MessageType, string> = {
   deleted: "Deleted message",
   date: "Date label",
   system: "System notice",
+  encryption: "Encryption notice",
   unread: "Unread label",
   card: "Unknown contact card",
 };
@@ -57,6 +59,7 @@ const MORE: { type: MessageType; icon: LucideIcon }[] = [
   { type: "deleted", icon: Ban },
   { type: "date", icon: CalendarDays },
   { type: "unread", icon: ChevronDown },
+  { type: "encryption", icon: Lock },
   { type: "system", icon: Info },
   { type: "card", icon: Contact },
 ];
@@ -200,6 +203,7 @@ function MessageEditor({
     viewonce: "Label",
     deleted: "Custom wording",
     card: "Details",
+    encryption: "Notice text",
   };
 
   return (
@@ -245,7 +249,13 @@ function MessageEditor({
       )}
 
       {type !== "sticker" && type !== "voice" && (
-        <Field label={textLabel[type] ?? "Text"} hint={type === "text" ? "*bold*, _italic_, ~strike~ and ```mono``` all work." : undefined}>
+        <Field label={textLabel[type] ?? "Text"} hint={
+            type === "text"
+              ? "*bold*, _italic_, ~strike~ and ```mono``` all work."
+              : type === "encryption"
+                ? "A bold Learn more is added after it."
+                : undefined
+          }>
           <textarea
             className={`${inputClass} min-h-20 resize-y`}
             rows={2}

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Gabarito, Inter, Noto_Sans_Malayalam, Roboto } from "next/font/google";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const gabarito = Gabarito({ variable: "--font-gabarito", subsets: ["latin"] });
@@ -14,12 +15,39 @@ const malayalam = Noto_Sans_Malayalam({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "Neversent: fake WhatsApp chat maker",
-    template: "%s | Neversent",
+    default: `${SITE.title} | ${SITE.name}`,
+    template: `%s | ${SITE.name}`,
   },
-  description:
-    "Make WhatsApp-style chat screenshots for pranks. iPhone, Android, iPad and Web, in light or dark mode. Change every detail and download a PNG.",
+  description: SITE.description,
+  applicationName: SITE.name,
+  keywords: SITE.keywords,
+  authors: [SITE.maker],
+  creator: SITE.maker.name,
+  publisher: SITE.maker.name,
+  category: "entertainment",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    locale: "en_US",
+    url: "/",
+    title: SITE.title,
+    description: SITE.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  // Stop phones turning the example times and numbers into links.
+  formatDetection: { telephone: false, date: false, address: false, email: false },
 };
 
 export const viewport: Viewport = {

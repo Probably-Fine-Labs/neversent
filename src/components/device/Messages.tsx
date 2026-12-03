@@ -5,6 +5,7 @@ import { jumboCount } from "@/lib/emoji";
 import { nameColor, selfColor } from "@/lib/themes";
 import { formatTime } from "@/lib/time";
 import { CENTERED, chatIdentity, findMember, type Message } from "@/lib/types";
+import { useAppleDevice } from "@/lib/use-apple-device";
 import { Avatar } from "./Avatar";
 import { useDevice } from "./context";
 import { FitText } from "./FitText";
@@ -811,6 +812,8 @@ function Centered({ message }: { message: Message }) {
   const { palette, metrics, project } = useDevice();
   const shadow = project.theme === "light" ? "0 .5px 1px rgba(0,0,0,.08)" : undefined;
 
+  if (message.type === "encryption") return <EncryptionNotice message={message} />;
+
   if (message.type === "card") {
     const who = chatIdentity(project);
     return (
@@ -899,6 +902,82 @@ function Centered({ message }: { message: Message }) {
     >
       <EmojiText text={message.text} />
     </div>
+  );
+}
+
+// Measured from the real notice: on iPhone it's 281pt wide, with 15pt text on 20pt lines.
+// The box shrinks to its longest line. The iPhone text width keeps the real 3-line wrapping:
+// Apple's font needs 252-275px, and the wider fallback font needs 275-297px.
+const NOTICE = {
+  apple: { fontSize: 15, line: 20, maxWidth: 0, padX: 14, padY: 6.5, radius: 8 },
+  android: { fontSize: 13.5, line: 18.5, maxWidth: 310, padX: 12, padY: 6, radius: 8 },
+  web: { fontSize: 12.5, line: 18, maxWidth: 460, padX: 12, padY: 6, radius: 7.5 },
+};
+
+function EncryptionNotice({ message }: { message: Message }) {
+  const { project, palette, metrics } = useDevice();
+  const box = useRef<HTMLDivElement>(null);
+  const text = useRef<HTMLSpanElement>(null);
+  const appleFont = useAppleDevice();
+  const kind = metrics.tail === "bottom" ? "apple" : project.device === "web" ? "web" : "android";
+  const size = { ...NOTICE[kind] };
+  if (kind === "apple") size.maxWidth = (appleFont ? 264 : 286) + size.padX * 2;
+  const light = project.theme === "light";
+  const color = light ? "#5a4a1c" : "#f0d494";
+
+  useIsoLayoutEffect(() => {
+    const el = box.current;
+    const inner = text.current;
+    if (!el || !inner) return;
+    el.style.width = "";
+    // Undo any preview zoom, then fit the box to the longest wrapped line.
+    const scale = el.getBoundingClientRect().width / el.offsetWidth || 1;
+    let left = Infinity;
+    let right = -Infinity;
+    for (const r of inner.getClientRects()) {
+      left = Math.min(left, r.left);
+      right = Math.max(right, r.right);
+    }
+    if (right > left) el.style.width = `${Math.ceil((right - left) / scale + size.padX * 2 + 1)}px`;
+  });
+
+  return (
+    <div
+      ref={box}
+      dir="auto"
+      style={{
+        maxWidth: size.maxWidth,
+        margin: "0 auto",
+        padding: `${size.padY}px ${size.padX}px`,
+        borderRadius: size.radius,
+        background: light ? "#fff3c4" : palette.chip,
+        color,
+        boxShadow: light ? "0 .5px 1px rgba(0,0,0,.08)" : undefined,
+        fontSize: size.fontSize,
+        lineHeight: `${size.line}px`,
+        textAlign: "center",
+        whiteSpace: "pre-line",
+        overflowWrap: "anywhere",
+      }}
+    >
+      <span ref={text}>
+        <LockGlyph color={color} />
+        <EmojiText text={message.text.trim()} /> <span style={{ fontWeight: 600 }}>Learn more</span>
+      </span>
+    </div>
+  );
+}
+
+function LockGlyph({ color }: { color: string }) {
+  return (
+    <svg
+      viewBox="0 0 12 15"
+      aria-hidden
+      style={{ display: "inline-block", width: "0.78em", height: "0.98em", margin: "0 0.38em 0 0", verticalAlign: "-0.1em" }}
+    >
+      <path d="M3.200 6.200V4.300a2.800 2.800 0 0 1 5.600 0v1.900" fill="none" stroke={color} strokeWidth="1.700" />
+      <rect x="0.600" y="6" width="10.800" height="8.400" rx="2" fill={color} />
+    </svg>
   );
 }
 

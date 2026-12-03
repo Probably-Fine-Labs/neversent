@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CtaLink, DeviceDemo, HeroDemo, MessageTypesDemo } from "@/components/site/Demos";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { SITE } from "@/lib/site";
 
 const FEATURES = [
   ["Messages", "Text, photos, albums, stickers, voice messages, calls, view once photos and deleted messages."],
@@ -16,7 +17,29 @@ const RULES = [
   ["Never pass it off as proof", "Not for scams, news, disputes, or anything involving money, work or the law."],
 ] as const;
 
+const STEPS = [
+  ["Write the chat", "Pick iPhone, Android, iPad or Web, then type both sides of the conversation. Add photos, stickers, voice notes, replies and reactions."],
+  ["Make it look real", "Set the contact's name and photo, message times, ticks, battery, signal and wallpaper, in light or dark mode."],
+  ["Download and share", "Save a full-size PNG or copy it, then send it to your friends. Tell them it was a joke afterwards."],
+] as const;
+
 const FAQ = [
+  [
+    "How do I make a fake WhatsApp chat?",
+    "Open the editor, choose a phone, type the messages for each side, and download the screenshot. It takes about a minute, and you don't need an account or an app.",
+  ],
+  [
+    "Is it free?",
+    "Yes. Neversent is free, with no sign-up, no watermark and no limit on how many screenshots you make.",
+  ],
+  [
+    "Does it work on iPhone and Android?",
+    "Yes. You can use it in any modern browser on a phone, tablet or computer, and make screenshots that look like WhatsApp on iPhone, Android, iPad or WhatsApp Web.",
+  ],
+  [
+    "Can I make a fake group chat?",
+    "Yes. Switch the chat to a group, add members with their own names, photos and colours, and choose who sends each message.",
+  ],
   [
     "Do my photos or messages get uploaded?",
     "No. Everything is drawn in your browser, and your draft is saved only on this device. There's no account and no server storing your chats.",
@@ -38,11 +61,46 @@ const FAQ = [
     "Not unless you want one. The Style tab has a label that marks the image as a fake chat, which is a good idea if you're posting it publicly.",
   ],
   ["Is this connected to WhatsApp?", "No. Neversent is an independent tool. It can't read or send messages."],
+  [
+    "Is it OK to use for pranks?",
+    "Yes, for harmless jokes between friends. Never use a fake chat to deceive people for gain, harass anyone or pass it off as real evidence. Our terms of use explain the rules.",
+  ],
 ] as const;
+
+// Search engines read this. Everything in it is also visible on the page.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      name: SITE.name,
+      url: SITE.url,
+      description: SITE.description,
+      applicationCategory: "EntertainmentApplication",
+      operatingSystem: "Any",
+      browserRequirements: "Requires a modern web browser",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@type": "Organization", name: SITE.maker.name, url: SITE.maker.url },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ.map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <div className="bg-white text-ink">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <div className="bg-sun pt-[env(safe-area-inset-top)]">
         <header className="mx-auto flex max-w-6xl items-center justify-between gutter min-h-18 short:min-h-12">
           <span className="text-2xl font-bold tracking-tight">Neversent</span>
@@ -87,6 +145,21 @@ export default function Home() {
           <MessageTypesDemo />
         </section>
 
+        <section id="how" className="mx-auto max-w-6xl gutter pb-16 sm:pb-20">
+          <h2 className="max-w-[20ch] text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl">
+            How to make a fake WhatsApp chat
+          </h2>
+          <ol className="mt-10 grid gap-10 md:grid-cols-3">
+            {STEPS.map(([title, text], i) => (
+              <li key={title}>
+                <span className="grid size-11 place-items-center rounded-full bg-sun text-lg font-bold">{i + 1}</span>
+                <h3 className="mt-4 text-xl leading-snug font-semibold">{title}</h3>
+                <p className="mt-2 text-lg leading-relaxed text-muted">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         <section id="rules" className="bg-mist">
           <div className="mx-auto max-w-6xl gutter py-16 sm:py-20">
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">Prank rules</h2>
@@ -116,9 +189,14 @@ export default function Home() {
 
         <section className="bg-sun">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-8 gutter py-14 sm:py-16">
-            <h2 className="max-w-[16ch] text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl">
-              Your dog has something to say
-            </h2>
+            <div>
+              <h2 className="max-w-[16ch] text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl">
+                Your dog has something to say
+              </h2>
+              <p className="mt-3 max-w-[48ch] text-lg">
+                Make a fake WhatsApp screenshot in a minute and pull off a fun prank on your friends.
+              </p>
+            </div>
             <CtaLink />
           </div>
         </section>
